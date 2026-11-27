@@ -21,6 +21,11 @@ Install it from the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin
 Watch the 78-second demo: [English](https://mustafaergan.github.io/servicestream/) ·
 [Türkçe](https://mustafaergan.github.io/servicestream/tr.html). Türkçe açıklama: [README.tr.md](README.tr.md).
 
+| | |
+|---|---|
+| ![Incoming requests](docs/screenshots/1-incoming.png) | ![Outgoing SOAP call](docs/screenshots/2-outgoing-soap.png) |
+| ![Edited request sent again](docs/screenshots/3-send-again.png) | ![Rows selected for export](docs/screenshots/4-export.png) |
+
 ## How it works
 
 No code changes and no proxy: a small Java agent is attached automatically when the application is started with
