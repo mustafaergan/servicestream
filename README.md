@@ -12,6 +12,8 @@ you send any captured request again with one click.
   passwords included.
 - **Stop / start listening** – the first toolbar button pauses the lists without restarting the application.
 
+Install it from the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36543-mydebug-service-stream) (*Settings | Plugins*, search for "MyDebug Service Stream").
+
 ## Demo
 
 [![Demo video](docs/poster-en.jpg)](https://mustafaergan.github.io/servicestream/)
