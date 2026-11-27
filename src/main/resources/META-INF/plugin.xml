@@ -1,0 +1,32 @@
+<idea-plugin>
+    <id>com.optona.servicestream</id>
+    <name>MyDebug Service Stream</name>
+    <vendor url="https://github.com/mustafaergan">Optona</vendor>
+
+    <description><![CDATA[
+    <p>See every web service call of the Java application you run from the IDE &mdash; the requests it receives and
+    the calls it makes to other services &mdash; and send any of them again with one click, like an API client that
+    fills itself in.</p>
+    <ul>
+      <li><b>Incoming</b> &mdash; requests handled by your servlets, Spring MVC controllers, JAX-RS resources and SOAP
+          endpoints, with headers, body, status and duration.</li>
+      <li><b>Outgoing</b> &mdash; calls made through <code>HttpURLConnection</code>, <code>java.net.http.HttpClient</code>,
+          Apache HttpClient 4/5 and OkHttp, which covers RestTemplate, RestClient, Feign, Retrofit and JAX-WS clients.
+          HTTPS calls are shown in clear text; no proxy or certificate is needed.</li>
+      <li><b>Send again</b> &mdash; press the play button to repeat a request as captured, or edit the URL, headers and
+          body first. JSON and XML bodies are formatted.</li>
+      <li><b>No code changes</b> &mdash; a small agent is attached automatically when you start the application with
+          Run or Debug. Everything stays on your machine.</li>
+    </ul>
+    <p>Open the <i>Service Stream</i> tool window at the bottom of the IDE.</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Service Stream" anchor="bottom" icon="/icons/serviceStream.svg"
+                    factoryClass="com.optona.servicestream.ServiceStreamToolWindowFactory"/>
+        <java.programPatcher implementation="com.optona.servicestream.AgentPatcher"/>
+    </extensions>
+</idea-plugin>
