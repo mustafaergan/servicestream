@@ -15,6 +15,9 @@
           HTTPS calls are shown in clear text; no proxy or certificate is needed.</li>
       <li><b>Send again</b> &mdash; press the play button to repeat a request as captured, or edit the URL, headers and
           body first. JSON and XML bodies are formatted.</li>
+      <li><b>Export and import</b> &mdash; select one or more rows and save them to a file; a teammate imports it and
+          gets the same requests, ready to send.</li>
+      <li><b>Stop and start listening</b> &mdash; pause the lists with one button, without restarting the application.</li>
       <li><b>No code changes</b> &mdash; a small agent is attached automatically when you start the application with
           Run or Debug. Everything stays on your machine.</li>
     </ul>
