@@ -315,8 +315,7 @@ final class ExchangePanel extends JPanel implements Disposable, ExchangeStore.Li
         }
         if (rows.isEmpty()) return;
         FileSaverDescriptor descriptor = new FileSaverDescriptor("Export " + rows.size() + (rows.size() == 1 ? " Request" : " Requests"),
-                "Headers and bodies are saved as captured, including any tokens and passwords in them.",
-                new String[] {"json"}); // the varargs constructor: the single-extension one is missing in 2024.3
+                "Headers and bodies are saved as captured, including any tokens and passwords in them.", "json");
         String name = "service-stream-" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmm")) + ".json";
         VirtualFileWrapper target = FileChooserFactory.getInstance().createSaveFileDialog(descriptor, project)
                 .save(ProjectUtil.guessProjectDir(project), name);
