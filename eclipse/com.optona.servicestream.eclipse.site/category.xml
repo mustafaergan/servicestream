@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site>
+   <feature id="com.optona.servicestream.eclipse.feature" version="0.0.0">
+      <category name="servicestream"/>
+   </feature>
+   <category-def name="servicestream" label="MyDebug Service Stream"/>
+</site>

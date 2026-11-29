@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension point="org.eclipse.ui.startup">
+      <startup class="com.optona.servicestream.eclipse.Activator"/>
+   </extension>
+   <extension point="org.eclipse.ui.views">
+      <view id="com.optona.servicestream.eclipse.view"
+            name="Service Stream"
+            icon="icons/view.png"
+            class="com.optona.servicestream.eclipse.ServiceStreamView"/>
+   </extension>
+   <extension point="org.eclipse.ui.perspectiveExtensions">
+      <perspectiveExtension targetID="org.eclipse.jdt.ui.JavaPerspective">
+         <view id="com.optona.servicestream.eclipse.view" relationship="stack" relative="org.eclipse.ui.views.ProblemView"/>
+         <viewShortcut id="com.optona.servicestream.eclipse.view"/>
+      </perspectiveExtension>
+      <perspectiveExtension targetID="org.eclipse.debug.ui.DebugPerspective">
+         <view id="com.optona.servicestream.eclipse.view" relationship="stack" relative="org.eclipse.ui.console.ConsoleView"/>
+         <viewShortcut id="com.optona.servicestream.eclipse.view"/>
+      </perspectiveExtension>
+   </extension>
+   <extension point="org.eclipse.ui.preferencePages">
+      <page id="com.optona.servicestream.eclipse.preferences"
+            name="Service Stream"
+            class="com.optona.servicestream.eclipse.ServiceStreamPreferencePage"/>
+   </extension>
+</plugin>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="com.optona.servicestream.eclipse.feature"
+      label="MyDebug Service Stream"
+      version="0.1.0.qualifier"
+      provider-name="Optona">
+
+   <description url="https://mustafaergan.github.io/servicestream/">
+      See every web service call of the Java application you run from Eclipse: the requests it receives and the calls it
+makes to other services (REST and SOAP). Send any of them again with one click, or edit the URL, headers and body first.
+A small agent is attached automatically to Java launches; no code changes and no proxy. Everything stays on your machine.
+   </description>
+
+   <copyright url="https://github.com/mustafaergan/servicestream">
+      Copyright Optona.
+   </copyright>
+
+   <license url="https://www.apache.org/licenses/LICENSE-2.0">
+      Licensed under the Apache License, Version 2.0. You may obtain a copy of the License at
+https://www.apache.org/licenses/LICENSE-2.0
+   </license>
+
+   <plugin
+         id="com.optona.servicestream.eclipse"
+         version="0.0.0"/>
+</feature>

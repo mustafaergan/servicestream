@@ -37,6 +37,10 @@ public final class Core {
         // options in an environment variable and attach the agent without arguments.
         if (args == null || args.trim().isEmpty()) args = System.getenv("SERVICESTREAM_AGENT");
         Map<String, String> options = parse(args);
+        // Eclipse keeps the agent in the JRE's default VM arguments, which outlive an IDE session: the port and token
+        // of the current session are read from a file the plugin rewrites at every start.
+        String conf = options.get("conf");
+        if (conf != null) options.putAll(parse(readConf(conf)));
         Log.debug = "1".equals(options.get("debug"));
         int port = number(options.get("port"), 0);
         int bodyLimit = number(options.get("max"), 512 * 1024);
@@ -156,6 +160,22 @@ public final class Core {
             // Java 8
         } catch (Throwable t) {
             Log.debug("cannot open JDK internals", t);
+        }
+    }
+
+    private static String readConf(String file) {
+        try {
+            java.io.InputStream in = new java.io.FileInputStream(file);
+            try {
+                java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+                byte[] buffer = new byte[1024];
+                for (int n; (n = in.read(buffer)) > 0; ) out.write(buffer, 0, n);
+                return new String(out.toByteArray(), "UTF-8").trim();
+            } finally {
+                in.close();
+            }
+        } catch (Exception e) {
+            return null; // the IDE is not running: capture nothing
         }
     }
 

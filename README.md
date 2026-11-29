@@ -57,6 +57,7 @@ are captured). Bodies are kept up to 512 KB per message.
 | `boot/` | The one class instrumented code calls; appended to the bootstrap class path |
 | `core/` | Capture logic and the Byte Buddy instrumentation; Java 8 bytecode, reflection only |
 | `vscode/` | The same tool as a VS Code extension (JavaScript, no build step); uses the same agent |
+| `eclipse/` | The same tool as an Eclipse plugin (SWT view, Tycho build); uses the same agent |
 | `sample/` | Spring Boot application with incoming services and outgoing calls through every supported client |
 
 ## Build
@@ -76,6 +77,9 @@ Run `com.demo.App` there, open the *Service Stream* tool window and call `http:/
 
 The VS Code extension is packaged with `npm run package` in `vscode/` (after `gradlew agentDist`); `npm test` there runs
 it end to end against the sample application without the VS Code UI.
+
+The Eclipse plugin is built with `mvn clean verify` in `eclipse/` (Tycho; after `gradlew agentDist`); the update site is
+written to `eclipse/com.optona.servicestream.eclipse.site/target/repository`.
 
 The agent can also be used without the IDE; `log=1` prints each exchange:
 
