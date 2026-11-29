@@ -3,7 +3,12 @@
 IDE'den çalıştırdığınız Java uygulamasının web servis trafiğini gösteren ve yakalanan herhangi bir isteği tek tıkla
 yeniden göndermenizi sağlayan bir IntelliJ IDEA eklentisi. [English](README.md)
 
-[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36543-mydebug-service-stream) üzerinden kurulur (*Settings | Plugins*, "MyDebug Service Stream" diye arayın).
+Kurulum:
+
+- **IntelliJ IDEA** (2025.1+): [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36543-mydebug-service-stream)
+- **VS Code**: [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=optona.mydebug-service-stream) (*Debugger for Java* gerekir)
+- **Eclipse** (2024-09+, Java 21): [Eclipse Marketplace](https://marketplace.eclipse.org/content/mydebug-service-stream) ya da güncelleme sitesi
+  `https://mustafaergan.github.io/servicestream/eclipse/`
 
 [![Tanıtım videosu](docs/poster-tr.jpg)](https://mustafaergan.github.io/servicestream/tr.html)
 

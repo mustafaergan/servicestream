@@ -12,7 +12,13 @@ you send any captured request again with one click.
   passwords included.
 - **Stop / start listening** – the first toolbar button pauses the lists without restarting the application.
 
-Install it from the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36543-mydebug-service-stream) (*Settings | Plugins*, search for "MyDebug Service Stream").
+Install it for your IDE:
+
+- **IntelliJ IDEA** (2025.1+): [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36543-mydebug-service-stream)
+  (*Settings | Plugins*, search for "MyDebug Service Stream").
+- **VS Code**: [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=optona.mydebug-service-stream) (needs *Debugger for Java*).
+- **Eclipse** (2024-09+, Java 21): [Eclipse Marketplace](https://marketplace.eclipse.org/content/mydebug-service-stream), or *Help | Install New Software* with the
+  update site `https://mustafaergan.github.io/servicestream/eclipse/`.
 
 ## Demo
 
