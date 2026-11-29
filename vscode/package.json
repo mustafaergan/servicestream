@@ -1,0 +1,59 @@
+{
+  "name": "mydebug-service-stream",
+  "displayName": "MyDebug Service Stream",
+  "description": "See the incoming and outgoing web service calls of your Java application and send them again with one click.",
+  "version": "0.1.0",
+  "publisher": "optona",
+  "license": "Apache-2.0",
+  "repository": { "type": "git", "url": "https://github.com/mustafaergan/servicestream" },
+  "homepage": "https://mustafaergan.github.io/servicestream/",
+  "bugs": { "url": "https://github.com/mustafaergan/servicestream/issues" },
+  "icon": "media/icon.png",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Debuggers", "Other"],
+  "keywords": ["java", "http", "rest", "soap", "spring", "api client", "web service"],
+  "main": "./extension.js",
+  "activationEvents": ["onDebugResolve:java"],
+  "extensionDependencies": ["vscjava.vscode-java-debug"],
+  "contributes": {
+    "viewsContainers": {
+      "panel": [
+        { "id": "serviceStream", "title": "Service Stream", "icon": "media/view.svg" }
+      ]
+    },
+    "views": {
+      "serviceStream": [
+        { "id": "serviceStream.view", "name": "Service Stream", "type": "webview" }
+      ]
+    },
+    "commands": [
+      { "command": "serviceStream.show", "title": "Service Stream: Show" }
+    ],
+    "configuration": {
+      "title": "Service Stream",
+      "properties": {
+        "serviceStream.capture": {
+          "type": "boolean",
+          "default": true,
+          "description": "Attach the capture agent to Java applications started with Run or Debug. Takes effect on the next start."
+        },
+        "serviceStream.confirmOutgoing": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask before sending an outgoing call again when it is not a plain read (GET, HEAD, OPTIONS)."
+        },
+        "serviceStream.maxBodyKb": {
+          "type": "number",
+          "default": 512,
+          "minimum": 1,
+          "description": "Kilobytes of each request and response body the agent keeps."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "agent": "node scripts/copy-agent.js",
+    "test": "node test/run.js",
+    "package": "node scripts/copy-agent.js && npx --yes @vscode/vsce package --no-dependencies"
+  }
+}

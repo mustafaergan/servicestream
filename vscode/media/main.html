@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{csp}}; script-src 'nonce-{{nonce}}';">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{style}}">
+<title>Service Stream</title>
+</head>
+<body>
+<div class="bar">
+  <div class="tabs" id="dirTabs">
+    <button class="tab active" data-dir="in">Incoming <span class="count" id="countIn"></span></button>
+    <button class="tab" data-dir="out">Outgoing <span class="count" id="countOut"></span></button>
+  </div>
+  <button class="tool" id="listen" title="Stop listening"></button>
+  <span class="sep"></span>
+  <button class="tool" id="send" title="Send request again">&#9654;</button>
+  <button class="tool text" id="curl" title="Copy the request as a cURL command">cURL</button>
+  <button class="tool text" id="clear" title="Remove all rows of this tab">Clear</button>
+  <span class="sep"></span>
+  <button class="tool text" id="export" title="Save the selected rows (all rows when none is selected) to a file to share">Export</button>
+  <button class="tool text" id="import" title="Add the requests of an exported file to the lists">Import</button>
+  <input id="filter" type="search" placeholder="Filter by method, URL or status">
+</div>
+<div class="split">
+  <div class="list">
+    <table>
+      <thead><tr><th class="c-time">Time</th><th class="c-method">Method</th><th class="c-status">Status</th><th>URL</th>
+        <th class="c-dur">Duration</th><th class="c-size">Size</th><th class="c-via">Via</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty"></div>
+  </div>
+  <div class="detail">
+    <div class="tabs" id="detailTabs">
+      <button class="tab active" data-pane="request">Request</button>
+      <button class="tab" data-pane="response">Response</button>
+      <button class="tab" data-pane="sent">Sent Again</button>
+    </div>
+    <div class="pane" id="pane-request">
+      <div class="line">
+        <input id="method" list="methods" spellcheck="false">
+        <datalist id="methods"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option>
+          <option>DELETE</option><option>HEAD</option><option>OPTIONS</option></datalist>
+        <input id="url" spellcheck="false" placeholder="URL">
+        <button id="sendButton">Send</button>
+      </div>
+      <label>Headers (Name: value, one per line)</label>
+      <textarea id="reqHeaders" class="headers" spellcheck="false"></textarea>
+      <label>Body <span class="note" id="reqNote"></span></label>
+      <textarea id="reqBody" class="body" spellcheck="false"></textarea>
+    </div>
+    <div class="pane hidden" id="pane-response">
+      <div class="status" id="resLine"></div>
+      <label>Headers</label>
+      <textarea id="resHeaders" class="headers" readonly spellcheck="false"></textarea>
+      <label>Body</label>
+      <textarea id="resBody" class="body" readonly spellcheck="false"></textarea>
+    </div>
+    <div class="pane hidden" id="pane-sent">
+      <div class="status" id="sentLine"></div>
+      <label>Headers</label>
+      <textarea id="sentHeaders" class="headers" readonly spellcheck="false"></textarea>
+      <label>Body</label>
+      <textarea id="sentBody" class="body" readonly spellcheck="false"></textarea>
+    </div>
+  </div>
+</div>
+<script nonce="{{nonce}}" src="{{script}}"></script>
+</body>
+</html>

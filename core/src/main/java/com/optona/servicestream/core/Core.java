@@ -33,6 +33,9 @@ public final class Core {
     private static final String ADVICE = Advices.class.getName() + "$";
 
     public static void start(String args, Instrumentation inst) {
+        // Launchers that type the command into a shell (VS Code, Eclipse) cannot pass '|' safely: they give the
+        // options in an environment variable and attach the agent without arguments.
+        if (args == null || args.trim().isEmpty()) args = System.getenv("SERVICESTREAM_AGENT");
         Map<String, String> options = parse(args);
         Log.debug = "1".equals(options.get("debug"));
         int port = number(options.get("port"), 0);

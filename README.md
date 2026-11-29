@@ -56,6 +56,7 @@ are captured). Bodies are kept up to 512 KB per message.
 | `agent/` | `-javaagent` entry point; loads the core in an isolated class loader |
 | `boot/` | The one class instrumented code calls; appended to the bootstrap class path |
 | `core/` | Capture logic and the Byte Buddy instrumentation; Java 8 bytecode, reflection only |
+| `vscode/` | The same tool as a VS Code extension (JavaScript, no build step); uses the same agent |
 | `sample/` | Spring Boot application with incoming services and outgoing calls through every supported client |
 
 ## Build
@@ -72,6 +73,9 @@ The plugin zip is written to `build/distributions`. Try it in a sandbox IDE with
 
 Run `com.demo.App` there, open the *Service Stream* tool window and call `http://localhost:8085/call/jdk`.
 `/call/soap` makes a JAX-WS call to a public SOAP test service on the internet; every other endpoint stays on localhost.
+
+The VS Code extension is packaged with `npm run package` in `vscode/` (after `gradlew agentDist`); `npm test` there runs
+it end to end against the sample application without the VS Code UI.
 
 The agent can also be used without the IDE; `log=1` prints each exchange:
 
