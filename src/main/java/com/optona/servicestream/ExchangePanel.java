@@ -405,6 +405,12 @@ final class ExchangePanel extends JPanel implements Disposable, ExchangeStore.Li
         return method.isEmpty() ? "GET" : method;
     }
 
+    /** An edited body is typed as plain text; it is compressed again when the request still says it is gzip. */
+    private static byte[] encoded(byte[] body, String contentEncoding) {
+        boolean gzip = contentEncoding != null && contentEncoding.toLowerCase(Locale.ROOT).contains("gzip");
+        return gzip && body.length > 0 ? Bodies.gzip(body) : body;
+    }
+
     private void send() {
         if (sending) return;
         String url = urlField.getText().trim();
@@ -424,7 +430,8 @@ final class ExchangePanel extends JPanel implements Disposable, ExchangeStore.Li
         String text = requestBody.getText();
         byte[] body = shown != null && text.equals(loadedBodyText)
                 ? shown.requestBody()
-                : text.getBytes(Exchange.charset(Exchange.header(headers, "Content-Type")));
+                : encoded(text.getBytes(Exchange.charset(Exchange.header(headers, "Content-Type"))),
+                        Exchange.header(headers, "Content-Encoding"));
 
         sending = true;
         sentResponse.message("Sending " + method + " " + url + " …");

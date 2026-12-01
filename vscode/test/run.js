@@ -152,6 +152,12 @@ async function main() {
     assert.strictEqual(xml, '<?xml version="1.0"?>\n<a>\n  <b>1</b>\n  <c/>\n  <d>\n    <e>x</e>\n  </d>\n</a>');
     assert.deepStrictEqual(fmt.parseHeaders('A: 1\n\nbroken\nB:2'), [['A', '1'], ['B', '2']]);
     assert.ok(fmt.curl('POST', 'http://x/y', [['Host', 'x'], ['A', "it's"]], 'b').includes("-H 'A: it'\\''s'"));
+    const zlib = require('zlib');
+    const packed = zlib.gzipSync(Buffer.from('{"a":1,"b":[true]}'));
+    assert.strictEqual(fmt.text(packed, 'application/json', true), '{\n  "a": 1,\n  "b": [\n    true\n  ]\n}');
+    assert.ok(fmt.text(packed.subarray(0, packed.length - 6), 'text/plain', false).startsWith('{"a":1'), 'truncated gzip');
+    assert.strictEqual(fmt.text(zlib.deflateSync(Buffer.from('<a><b>1</b></a>')), 'text/xml', true), '<a>\n  <b>1</b>\n</a>');
+    assert.strictEqual(fmt.text(Buffer.from('plain'), 'text/plain', true), 'plain');
     console.log('ok  formatting');
     console.log('ALL PASSED');
 }

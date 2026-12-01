@@ -2,7 +2,7 @@
   "name": "mydebug-service-stream",
   "displayName": "MyDebug Service Stream",
   "description": "See the incoming and outgoing web service calls of your Java application and send them again with one click.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "optona",
   "license": "Apache-2.0",
   "repository": { "type": "git", "url": "https://github.com/mustafaergan/servicestream" },

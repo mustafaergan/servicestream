@@ -60,6 +60,12 @@ function detail(e) {
     };
 }
 
+/** An edited body is typed as plain text; it is compressed again when the request still says it is gzip. */
+function encoded(body, contentEncoding) {
+    const gzip = contentEncoding && contentEncoding.toLowerCase().includes('gzip');
+    return gzip && body.length > 0 ? require('zlib').gzipSync(body) : body;
+}
+
 class ServiceStreamView {
     constructor(context, store) {
         this.context = context;
@@ -148,7 +154,8 @@ class ServiceStreamView {
         const original = message.id ? this.store.get(message.dir, message.id) : null;
         const body = original && !message.bodyEdited
             ? decode(original.reqB)
-            : Buffer.from(message.body || '', fmt.charset(fmt.header(headers, 'Content-Type')));
+            : encoded(Buffer.from(message.body || '', fmt.charset(fmt.header(headers, 'Content-Type'))),
+                fmt.header(headers, 'Content-Encoding'));
         this.post({ type: 'sending', dir: message.dir, line: 'Sending ' + method + ' ' + url + ' …' });
         const result = await send(method, url, headers, body);
         const view = responseView(result.status, result.error, result.millis, result.headers, result.body,

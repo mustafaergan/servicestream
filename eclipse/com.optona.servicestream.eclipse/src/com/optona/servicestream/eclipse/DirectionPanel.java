@@ -307,6 +307,12 @@ final class DirectionPanel implements ExchangeStore.Listener {
         return value.isEmpty() ? "GET" : value;
     }
 
+    /** An edited body is typed as plain text; it is compressed again when the request still says it is gzip. */
+    private static byte[] encoded(byte[] body, String contentEncoding) {
+        boolean gzip = contentEncoding != null && contentEncoding.toLowerCase(Locale.ROOT).contains("gzip");
+        return gzip && body.length > 0 ? Bodies.gzip(body) : body;
+    }
+
     void send() {
         String target = url.getText().trim();
         if (sending || target.isEmpty()) return;
@@ -323,7 +329,8 @@ final class DirectionPanel implements ExchangeStore.Listener {
         String text = requestBody.getText().replace("\r\n", "\n");
         byte[] body = shown != null && text.equals(loadedBodyText.replace("\r\n", "\n"))
                 ? shown.requestBody()
-                : text.getBytes(Exchange.charset(Exchange.header(Bodies.pairs(headers), "Content-Type")));
+                : encoded(text.getBytes(Exchange.charset(Exchange.header(Bodies.pairs(headers), "Content-Type"))),
+                        Exchange.header(Bodies.pairs(headers), "Content-Encoding"));
         sending = true;
         sent.message("Sending " + verb + " " + target + " …");
         detail.setSelection(2);

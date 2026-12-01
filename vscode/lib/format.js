@@ -1,4 +1,5 @@
 'use strict';
+const zlib = require('zlib');
 // Display helpers shared by the extension host: decoding, pretty printing, header text, cURL.
 
 function header(headers, name) {
@@ -16,6 +17,24 @@ function charset(contentType) {
     if (name === 'utf-16le' || name === 'utf-16') return 'utf16le';
     if (name === 'us-ascii') return 'ascii';
     return 'utf8';
+}
+
+/**
+ * The body as the application meant it: gzip and zlib (deflate) streams are decompressed, anything else is returned
+ * as it is. A stream cut off at the capture limit gives the part that could be read.
+ */
+function decoded(body) {
+    if (!body || body.length < 3) return body;
+    const gzip = body[0] === 0x1f && body[1] === 0x8b;
+    const deflate = (body[0] & 0x0f) === 8 && ((body[0] << 8) | body[1]) % 31 === 0;
+    if (!gzip && !deflate) return body;
+    try {
+        const options = { finishFlush: zlib.constants.Z_SYNC_FLUSH };
+        const out = gzip ? zlib.gunzipSync(body, options) : zlib.inflateSync(body, options);
+        return out.length > 0 ? out : body;
+    } catch (e) {
+        return body; // not really compressed
+    }
 }
 
 function isBinary(body, contentType) {
@@ -69,6 +88,7 @@ function indentXml(xml) {
 /** Text of a body for display; JSON and XML (SOAP) are indented when pretty. */
 function text(body, contentType, pretty) {
     if (!body || body.length === 0) return '';
+    body = decoded(body); // compressed responses are shown as text, not as the bytes on the wire
     if (isBinary(body, contentType)) return '(binary content, ' + body.length + ' bytes)';
     const value = body.toString(charset(contentType));
     if (!pretty) return value;
@@ -126,4 +146,4 @@ function curl(method, url, headers, body) {
     return out;
 }
 
-module.exports = { header, charset, isBinary, indentXml, text, headersText, parseHeaders, size, curl };
+module.exports = { header, charset, decoded, isBinary, indentXml, text, headersText, parseHeaders, size, curl };

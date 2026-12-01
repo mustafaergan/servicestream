@@ -23,6 +23,7 @@ final class Bodies {
     /** Text of a body for display; JSON and XML (SOAP) are indented when {@code pretty}. */
     static String text(byte[] body, String contentType, boolean pretty) {
         if (body == null || body.length == 0) return "";
+        body = decoded(body); // compressed responses are shown as text, not as the bytes on the wire
         if (isBinary(body, contentType)) return "(binary content, " + body.length + " bytes)";
         String text = new String(body, Exchange.charset(contentType));
         if (!pretty) return text;
@@ -42,6 +43,41 @@ final class Bodies {
             // Not well-formed: show it as it is.
         }
         return text;
+    }
+
+    /** True when the bytes are a gzip stream (Content-Encoding: gzip, or a body compressed by the application). */
+    static boolean isGzip(byte[] body) {
+        return body != null && body.length > 2 && (body[0] & 0xFF) == 0x1F && (body[1] & 0xFF) == 0x8B;
+    }
+
+    /**
+     * The body as the application meant it: gzip and zlib (deflate) streams are decompressed, anything else is
+     * returned as it is. A stream cut off at the capture limit gives the part that could be read.
+     */
+    static byte[] decoded(byte[] body) {
+        if (body == null || body.length < 3) return body;
+        boolean zlib = (body[0] & 0x0F) == 8 && (((body[0] & 0xFF) << 8) | (body[1] & 0xFF)) % 31 == 0;
+        if (!isGzip(body) && !zlib) return body;
+        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+        try (java.io.InputStream in = isGzip(body)
+                ? new java.util.zip.GZIPInputStream(new java.io.ByteArrayInputStream(body))
+                : new java.util.zip.InflaterInputStream(new java.io.ByteArrayInputStream(body))) {
+            byte[] buffer = new byte[8192];
+            for (int n; (n = in.read(buffer)) > 0; ) out.write(buffer, 0, n);
+        } catch (java.io.IOException | RuntimeException e) {
+            // truncated or not really compressed: keep what was read
+        }
+        return out.size() > 0 ? out.toByteArray() : body;
+    }
+
+    static byte[] gzip(byte[] body) {
+        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+        try (java.util.zip.GZIPOutputStream gz = new java.util.zip.GZIPOutputStream(out)) {
+            gz.write(body);
+        } catch (java.io.IOException e) {
+            return body;
+        }
+        return out.toByteArray();
     }
 
     static boolean isBinary(byte[] body, String contentType) {
