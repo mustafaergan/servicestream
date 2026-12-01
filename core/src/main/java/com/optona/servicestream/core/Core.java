@@ -23,7 +23,7 @@ import net.bytebuddy.utility.JavaModule;
 
 /**
  * Agent core, loaded by the launcher in an isolated class loader.
- * <p>Arguments, separated by {@code |}: {@code port} and {@code token} of the IDE listener, {@code project} and
+ * <p>Arguments, separated by {@code +} or {@code |}:{@code port} and {@code token} of the IDE listener, {@code project} and
  * {@code name} to label the run, {@code max} body bytes kept per message, {@code log=1} to echo each exchange on
  * stderr, {@code debug=1} for instrumentation details.
  */
@@ -182,7 +182,9 @@ public final class Core {
     private static Map<String, String> parse(String args) {
         Map<String, String> options = new HashMap<String, String>();
         if (args == null) return options;
-        for (String part : args.split("\\|")) {
+        // "+" from IntelliJ (safe in the start scripts of application servers); "|" from the environment variable and
+        // the conf file, and from older plugin versions.
+        for (String part : args.split("[|+]")) {
             int eq = part.indexOf('=');
             if (eq > 0) options.put(part.substring(0, eq).trim(), part.substring(eq + 1).trim());
         }
