@@ -78,7 +78,13 @@ class ServiceStreamView {
     }
 
     post(message) {
-        if (this.view) this.view.webview.postMessage(message);
+        if (!this.view) return;
+        try {
+            // Rejects (or throws) when the view was closed in the meantime; the message is not needed then.
+            Promise.resolve(this.view.webview.postMessage(message)).catch(() => {});
+        } catch (e) {
+            // disposed view: nothing to update
+        }
     }
 
     postState() {
@@ -100,7 +106,14 @@ class ServiceStreamView {
             .replace(/\{\{csp\}\}/g, view.webview.cspSource)
             .replace('{{script}}', String(script))
             .replace('{{style}}', String(style));
-        view.webview.onDidReceiveMessage(message => this.receive(message));
+        view.webview.onDidReceiveMessage(message => this.receive(message).catch(e => {
+            // Never leave a rejected promise behind; a failed send must also release the Send button.
+            if (message && message.type === 'send') {
+                this.post({ type: 'sent', dir: message.dir,
+                    response: { line: String((e && e.message) || e), failed: true, headers: '', body: '' } });
+            }
+            vscode.window.showErrorMessage('Service Stream: ' + ((e && e.message) || e));
+        }));
         view.onDidDispose(() => { this.view = null; });
     }
 
@@ -220,7 +233,7 @@ class AgentInjector {
             config.vmArgs = ((config.vmArgs || '') + ' ' + quoted).trim();
         }
         // The options travel in the environment: the launch command is typed into a shell, where '|' would not survive.
-        const name = String(config.name || config.mainClass || 'java').replace(/[|=]/g, ' ');
+        const name = String(config.name || config.mainClass || 'java').replace(/[|+=]/g, ' ');
         const max = Math.max(1, settings().get('maxBodyKb', 512)) * 1024;
         config.env = Object.assign({}, config.env, {
             SERVICESTREAM_AGENT: 'port=' + this.server.port + '|token=' + this.token + '|name=' + name + '|max=' + max,

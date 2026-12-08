@@ -48,16 +48,18 @@ final class RequestSender {
                     result.skippedHeaders.add(name);
                 }
             }
-            HttpClient client = HttpClient.newBuilder()
+            // Closed after each send: an open client keeps its selector thread alive until it is garbage collected.
+            try (HttpClient client = HttpClient.newBuilder()
                     .version(HttpClient.Version.HTTP_1_1)
                     .connectTimeout(Duration.ofSeconds(15))
                     .followRedirects(HttpClient.Redirect.NEVER)
-                    .build();
-            HttpResponse<byte[]> response = client.send(builder.build(), HttpResponse.BodyHandlers.ofByteArray());
-            result.status = response.statusCode();
-            result.body = response.body();
-            for (Map.Entry<String, List<String>> e : response.headers().map().entrySet()) {
-                for (String value : e.getValue()) result.headers.add(List.of(e.getKey(), value));
+                    .build()) {
+                HttpResponse<byte[]> response = client.send(builder.build(), HttpResponse.BodyHandlers.ofByteArray());
+                result.status = response.statusCode();
+                result.body = response.body();
+                for (Map.Entry<String, List<String>> e : response.headers().map().entrySet()) {
+                    for (String value : e.getValue()) result.headers.add(List.of(e.getKey(), value));
+                }
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

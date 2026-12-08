@@ -63,8 +63,13 @@ final class CaptureServer {
                     Activator.info("agent connected: " + json.get("name"));
                     continue;
                 }
-                Exchange exchange = new Exchange(json);
-                if (exchange.isValid()) store.upsert(exchange);
+                try {
+                    Exchange exchange = new Exchange(json);
+                    if (exchange.isValid()) store.upsert(exchange);
+                } catch (RuntimeException e) {
+                    // One bad line (or a view closing meanwhile) must not drop the connection and the lines after it.
+                    Activator.info("unreadable line: " + e);
+                }
             }
         } catch (IOException e) {
             // the application ended
