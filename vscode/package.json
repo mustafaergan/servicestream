@@ -2,32 +2,65 @@
   "name": "mydebug-service-stream",
   "displayName": "MyDebug Service Stream",
   "description": "See the incoming and outgoing web service calls of your Java application and send them again with one click.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "optona",
   "license": "Apache-2.0",
-  "repository": { "type": "git", "url": "https://github.com/mustafaergan/servicestream" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mustafaergan/servicestream"
+  },
   "homepage": "https://mustafaergan.github.io/servicestream/",
-  "bugs": { "url": "https://github.com/mustafaergan/servicestream/issues" },
+  "bugs": {
+    "url": "https://github.com/mustafaergan/servicestream/issues"
+  },
   "icon": "media/icon.png",
-  "engines": { "vscode": "^1.90.0" },
-  "categories": ["Debuggers", "Other"],
-  "keywords": ["java", "http", "rest", "soap", "spring", "api client", "web service"],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Other"
+  ],
+  "keywords": [
+    "java",
+    "http",
+    "rest",
+    "soap",
+    "spring",
+    "api client",
+    "web service"
+  ],
   "main": "./extension.js",
-  "activationEvents": ["onDebugResolve:java"],
-  "extensionDependencies": ["vscjava.vscode-java-debug"],
+  "activationEvents": [
+    "onDebugResolve:java"
+  ],
+  "extensionDependencies": [
+    "vscjava.vscode-java-debug"
+  ],
   "contributes": {
     "viewsContainers": {
       "panel": [
-        { "id": "serviceStream", "title": "Service Stream", "icon": "media/view.svg" }
+        {
+          "id": "serviceStream",
+          "title": "Service Stream",
+          "icon": "media/view.svg"
+        }
       ]
     },
     "views": {
       "serviceStream": [
-        { "id": "serviceStream.view", "name": "Service Stream", "type": "webview" }
+        {
+          "id": "serviceStream.view",
+          "name": "Service Stream",
+          "type": "webview"
+        }
       ]
     },
     "commands": [
-      { "command": "serviceStream.show", "title": "Service Stream: Show" }
+      {
+        "command": "serviceStream.show",
+        "title": "Service Stream: Show"
+      }
     ],
     "configuration": {
       "title": "Service Stream",

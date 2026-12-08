@@ -2,7 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: MyDebug Service Stream
 Bundle-SymbolicName: com.optona.servicestream.eclipse;singleton:=true
-Bundle-Version: 0.1.1.qualifier
+Bundle-Version: 0.1.2.qualifier
 Bundle-Vendor: Optona
 Bundle-RequiredExecutionEnvironment: JavaSE-21
 Automatic-Module-Name: com.optona.servicestream.eclipse
